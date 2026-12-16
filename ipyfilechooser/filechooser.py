@@ -283,7 +283,7 @@ class FileChooser(VBox, ValueWidget):
 
     def _on_dircontent_select(self, change: Mapping[str, str]) -> None:
         """Handle selecting a folder entry."""
-        new_path = os.path.realpath(os.path.join(
+        new_path = os.path.abspath(os.path.join(
             self._expand_path(self._pathlist.value),
             self._map_disp_to_name[change['new']]
         ))

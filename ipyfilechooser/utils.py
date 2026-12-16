@@ -112,7 +112,7 @@ def get_drive_letters() -> List[str]:
 
     if sys.platform == 'win32':
         # Windows has drive letters
-        drives = [os.path.realpath(f'{d}:\\') for d in string.ascii_uppercase if os.path.exists(f'{d}:')]
+        drives = [os.path.abspath(f'{d}:\\') for d in string.ascii_uppercase if os.path.exists(f'{d}:')]
 
     return drives
 
@@ -131,7 +131,7 @@ def is_valid_filename(filename: str) -> bool:
 
 def normalize_path(path: str) -> str:
     """Normalize a path string."""
-    normalized_path = os.path.realpath(path)
+    normalized_path = os.path.abspath(path)
 
     if not os.path.isdir(normalized_path):
         raise InvalidPathError(path)
